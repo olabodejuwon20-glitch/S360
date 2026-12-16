@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { Metadata } from "next";
-import "@fontsource-variable/inter/latin.css";
-import "@fontsource-variable/plus-jakarta-sans/latin.css";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/plus-jakarta-sans";
 import "./globals.css";
 import { brand } from "@/brand/config";
 
