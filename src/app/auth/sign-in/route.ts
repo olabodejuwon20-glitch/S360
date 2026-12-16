@@ -1,0 +1,21 @@
+import type { NextRequest } from "next/server";
+import { allowLogin } from "@/lib/auth/limit";
+import { readCredentials } from "@/lib/auth/login-input";
+import { redirectLocal, rejectOrigin, writableClient } from "@/lib/auth/responses";
+
+export async function POST(request: NextRequest) {
+  const rejected = rejectOrigin(request);
+  if (rejected) return rejected;
+  if (!allowLogin()) return redirectLocal("/sign-in?error=limited");
+  try {
+    const credentials = await readCredentials(request);
+    if (!credentials) return redirectLocal("/sign-in?error=credentials");
+    const response = redirectLocal("/session");
+    const { data, error } = await writableClient(request, response).auth.signInWithPassword(credentials);
+    if (error || !data.session) {
+      const reason = error?.status === 429 ? "limited" : error?.status && error.status < 500 ? "credentials" : "unavailable";
+      return redirectLocal("/sign-in?error=" + reason);
+    }
+    return response;
+  } catch { return redirectLocal("/sign-in?error=unavailable"); }
+}

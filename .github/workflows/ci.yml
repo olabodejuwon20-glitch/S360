@@ -1,0 +1,30 @@
+name: Shepherd360 foundation
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      DO_NOT_TRACK: "1"
+      SUPABASE_TELEMETRY_DISABLED: "true"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.119.0
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/start-local.mjs
+      - run: pnpm local:setup
+      - run: pnpm fixtures && pnpm fixtures
+      - run: pnpm exec playwright install chromium
+      - run: pnpm run ci
+      - run: git diff --exit-code -- pnpm-lock.yaml src/types/database.generated.ts
