@@ -38,3 +38,10 @@ After each phase record changed files, tests, blockers and decisions. No calenda
 The local scaffold and live-provider suites are present. Phase 1 is open. The workstation lacks a container runtime and package-registry access. See README for the actual checks, missing lockfile and generated database types.
 
 After separate approval, Phase 2 should settle identity scope, owner bootstrap, grant inheritance, delegation and revocation. Implement tenant-qualified constraints and database policies, generate types, and demonstrate two-tenant denial, isolation across siblings and immediate revocation. Limit the phase to tenancy and permissions.
+
+## Learning MVP update, 20 December 2026
+
+The [MVP delivery track](MVP_SPRINT_PLAN.md) narrows the current work to a test church.
+[Sprint 2](SPRINT_2.md) covers assigned classes, publishing, daily activities, submissions, progress and repeat practice.
+Its migration is applied to the approved Supabase test project.
+The broader phase gates above still apply to a real pilot. Hold Sprint 3 until Sprint 2 review is complete.

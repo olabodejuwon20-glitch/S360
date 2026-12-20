@@ -1,12 +1,18 @@
 # Shepherd360
 
-## Student screen preview
+## Sprint 2 · Teacher publishes, student learns
 
-The owner approved screens-first development on 16 December 2026. After dependencies are installed, run `corepack pnpm dev` and open `http://127.0.0.1:3000/preview/student`. This route requires no Supabase configuration or sign-in. It contains fictional example content only; progress is held in React memory and resets on reload or Reset demo.
+Open the [development preview](https://s360-git-codex-real-learni-3bf90f-olabodejuwon20-8756s-projects.vercel.app/sign-in) with assigned test accounts.
+The [Sprint 2 review guide](docs/SPRINT_2.md) covers class setup, lesson and activity publishing, submission, progress, practice, database changes and the acceptance checks.
 
-Implemented source: dashboard, Learn, Sunday lesson, activity list, daily activity, progress, quiz introduction, profile/details and informational SafeSpace. Catch-up, quiz questions and settings are explicitly pending. Existing authenticated routes remain separate.
+The student preview now redirects to sign-in. The teacher creates real classes and publishes content. Students see only their assigned learning records. Public registration is closed. Use synthetic test identities only.
 
-Run the independent UI suite with `corepack pnpm exec playwright test --config playwright.preview.config.ts`; it does not start Supabase or read account fixtures. Dependencies and Chromium must already be installed. Build, typecheck and visual verification remain outstanding until runtime setup is available.
+For local development, use Node 24 and `corepack pnpm install --no-frozen-lockfile` while the branch has no lockfile. Set the trusted `APP_ORIGIN` to `http://127.0.0.1:3000` and supply the test project's public Supabase configuration in an ignored environment file. Run `corepack pnpm dev` and open [Sign in](http://127.0.0.1:3000/sign-in).
+The two original unassigned adult fixtures below only exercise authentication. The Sprint 2 workflow builds its own disposable class and identities.
+
+## Original Phase 1 foundation and local setup
+
+These historical notes describe the initial local milestone. Follow the Sprint 2 guide for the current database and verification status.
 
 **Shepherding the digital generation.** Protect. Guide. Empower.
 

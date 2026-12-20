@@ -31,3 +31,7 @@ For new decisions record date, owner, alternatives, rationale, security impact a
 | D14 | Project owner, protection approved | Administration confers no confidential counselling or safeguarding role. The safeguarding lead and privacy adviser must approve intake, anonymity, confidentiality and escalation before each affected workflow. |
 | D15 | Project owner, approved | Announcements and events belong to Phase 7. Essential safeguarding access is independent of subscription status. Detailed policy is pending. |
 | D16 | Engineering choice within approved scope | A dedicated empty API schema and server-mediated cookie authentication limit Phase 1 exposure. Runtime tests remain mandatory. |
+| D17 | Project owner, 20 December 2026 | The test church uses Monday through Sunday in Africa/Lagos. Daily activities open on their assigned date. Catch-up ends at the start of the next Monday. |
+| D18 | Project owner, 20 December 2026 | Final submissions and published questions are locked. Students can repeat private practice. |
+| D19 | Engineering choice within Sprint 2 | Published lessons are immediately visible to enrolled students and read-only. Each activity has one question with two to four choices. Private practice covers completed questions for a lesson and keeps a separate result per attempt. |
+| D20 | Project owner, 20 December 2026 | Apply the Sprint 2 learning migration to the Shepherd360 Supabase test project. No real child pilot. |

@@ -1,6 +1,6 @@
 # Shepherd360 learning MVP — four sprint delivery plan
 Date: 16 December 2026 (Africa/Lagos)
-Status: Implementation requested; Sprint 1 audit started. No sprint accepted yet.
+Status: Sprint 2 implementation and verification on codex/real-learning-foundation. Owner acceptance pending. See [Sprint 2 checks](SPRINT_2.md).
 
 ## Authority and sources
 Latest owner direction: build the MVP sequentially, with real Supabase authentication and fictional student, teacher and parent test accounts from the beginning. No super-user frontend is required now. Complete and verify each sprint before starting the next.
@@ -13,7 +13,7 @@ One pilot church can deliver a weekly lesson and daily learning activities to as
 
 ## Included
 - Real Supabase password authentication, server-validated sessions, role routing, sign-out and session-expiry states.
-- Fictional demo student, teacher and parent accounts. Test-only form autofill goes through real authentication.
+- Fictional demo student, teacher and parent accounts. A loopback-only test sign-in shortcut goes through real authentication.
 - One pilot church, class membership, assigned teachers, verified guardian links and consent status; tenant-qualified data model and database policies.
 - Figma-aligned mobile-first student and parent views; responsive teacher workspace.
 - Teacher lesson/activity draft, edit and publish; assigned class audience; text-first content.
@@ -29,11 +29,12 @@ National/HQ/custom applications, branch management UI, parent-only subscriptions
 SafeSpace may retain an honest unavailable/informational entry; no intake form or live-response promise.
 Broader safeguarding policy requirements remain a gate to any real-child pilot, not waived by excluding support intake.
 
-## Working rules needing confirmation before affected implementation
-These defaults are proposals, not settled historical decisions:
-- Africa/Lagos week begins Monday; lessons may be published in advance; daily activities unlock on their assigned date; catch-up permitted through Sunday 23:59.
-- One final activity submission; no post-submission editing in MVP. Practice is repeatable and private, with server-calculated scores.
-- Published content with submissions is versioned or locked against changes that invalidate answers.
+## Test church rules approved on 20 December 2026
+- The Africa/Lagos week begins Monday. Lessons may be published in advance. Daily activities unlock on their assigned date. Catch-up is permitted through Sunday 23:59.
+- Each activity has one final submission. Students cannot edit a submitted answer. Practice is repeatable and private, with server-calculated scores.
+- Published questions and submitted answers are locked. The current implementation locks published lesson text as well.
+
+## Open proposals for future sprints
 - Parent sees lesson titles and completion/progress, not private free-text answers or support content.
 - Younger-child production access/recovery and exact age bands remain unresolved; test accounts do not settle these decisions.
 Record owner decisions before implementing dependent behavior. Independent foundation work continues.
@@ -54,7 +55,7 @@ Exit gate:
 - Wrong-role and unauthenticated access denied server-side; shared-device sign-out does not reveal prior session.
 - Representative Figma comparisons and keyboard/mobile checks completed.
 - Deployment preview checked; defects/blockers recorded. Owner can review the three role entry journeys.
-Status: audit started, implementation and runtime acceptance pending.
+Status: access foundation in use. Visual sign-off outstanding.
 
 ## Sprint 2 — teacher publishes, student learns
 Goal: a complete database-backed teaching-to-submission journey.
@@ -71,7 +72,7 @@ Exit gate:
 - Wrong student, unassigned teacher and second synthetic tenant cannot read/write restricted data.
 - Duplicate request and stale/unavailable activity behavior verified.
 - UI and end-to-end teaching/learning journey pass.
-Status: not started; depends on Sprint 1 acceptance.
+Status: Sprint 2 automated checks passed on af5fdc45. Visual and hosted review remain open. See [verification and open reviews](SPRINT_2.md) before accepting this sprint.
 
 ## Sprint 3 — teacher review and parent visibility
 Goal: close the teacher -> student -> parent loop.
