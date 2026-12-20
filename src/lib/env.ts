@@ -2,11 +2,32 @@ import "server-only";
 import { z } from "zod";
 import { isLoopbackOrigin, isPublicKey } from "./local-target";
 
-const origin = z.string().refine(isLoopbackOrigin);
-const config = z.object({ APP_ORIGIN: origin, SUPABASE_URL: origin, SUPABASE_PUBLIC_KEY: z.string().refine(isPublicKey) });
+function trustedOrigin(value: string) {
+  try {
+    const url = new URL(value);
+    return isLoopbackOrigin(value) || (url.protocol === "https:" && url.origin === value);
+  } catch { return false; }
+}
 
-export function localConfig() {
-  const result = config.safeParse(process.env);
-  if (!result.success) throw new Error("Local configuration is invalid. Run pnpm local:setup against the local stack.");
-  return result.data;
+const config = z.object({
+  APP_ORIGIN: z.string().refine(trustedOrigin),
+  SUPABASE_URL: z.string().refine(value => isLoopbackOrigin(value) || value === "https://dcxvswrafnqyxqntqdbj.supabase.co"),
+  SUPABASE_PUBLIC_KEY: z.string().refine(isPublicKey),
+});
+
+export function appConfig() {
+  const env = process.env;
+  const pair = env.SUPABASE_URL && env.SUPABASE_PUBLIC_KEY;
+  const parsed = config.safeParse({
+    APP_ORIGIN: env.APP_ORIGIN || (env.VERCEL_URL ? "https://" + env.VERCEL_URL : undefined),
+    SUPABASE_URL: pair ? env.SUPABASE_URL : env.NEXT_PUBLIC_SUPABASE_URL,
+    SUPABASE_PUBLIC_KEY: pair ? env.SUPABASE_PUBLIC_KEY : env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+  });
+  if (!parsed.success) throw new Error("Missing or invalid server configuration.");
+  return parsed.data;
+}
+
+export function demoEnabled() {
+  return process.env.APP_ENV === "demo" && process.env.ENABLE_DEMO_LOGIN === "true"
+    && isLoopbackOrigin(process.env.APP_ORIGIN ?? "");
 }

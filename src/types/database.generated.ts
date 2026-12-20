@@ -17,6 +17,8 @@ export type Database = {
       s360_activities: {
         Row: {
           available_on: string
+          choices: string[] | null
+          closes_on: string | null
           created_at: string
           created_by: string
           id: string
@@ -28,6 +30,8 @@ export type Database = {
         ComputedFields: never
         Insert: {
           available_on: string
+          choices?: string[] | null
+          closes_on?: string | null
           created_at?: string
           created_by: string
           id?: string
@@ -38,6 +42,8 @@ export type Database = {
         }
         Update: {
           available_on?: string
+          choices?: string[] | null
+          closes_on?: string | null
           created_at?: string
           created_by?: string
           id?: string
@@ -59,6 +65,7 @@ export type Database = {
       s360_activity_submissions: {
         Row: {
           activity_id: string
+          is_correct: boolean | null
           response: string
           student_id: string
           submitted_at: string
@@ -66,12 +73,14 @@ export type Database = {
         ComputedFields: never
         Insert: {
           activity_id: string
+          is_correct?: boolean | null
           response: string
           student_id: string
           submitted_at?: string
         }
         Update: {
           activity_id?: string
+          is_correct?: boolean | null
           response?: string
           student_id?: string
           submitted_at?: string
@@ -216,6 +225,42 @@ export type Database = {
         }
         Relationships: []
       }
+      s360_practice_results: {
+        Row: {
+          completed_at: string
+          id: string
+          lesson_id: string
+          score: number
+          student_id: string
+          total: number
+        }
+        ComputedFields: never
+        Insert: {
+          completed_at?: string
+          id?: string
+          lesson_id: string
+          score: number
+          student_id: string
+          total: number
+        }
+        Update: {
+          completed_at?: string
+          id?: string
+          lesson_id?: string
+          score?: number
+          student_id?: string
+          total?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "s360_practice_results_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "s360_lessons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       s360_student_classes: {
         Row: {
           class_id: string
@@ -273,6 +318,8 @@ export type Database = {
     }
     Functions: {
       s360_join_class: { Args: { code: string }; Returns: string }
+      s360_learning: { Args: { org: string; payload: Json }; Returns: string }
+      s360_teacher_info: { Args: { org: string }; Returns: Json }
     }
     Enums: {
       [_ in never]: never
@@ -425,4 +472,3 @@ export const Constants = {
     Enums: {},
   },
 } as const
-

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { localConfig } from "@/lib/env";
+import { appConfig } from "@/lib/env";
 import { isSessionCookie, sessionClient } from "./client";
 
 export function noStore(response: NextResponse) {
@@ -8,11 +8,11 @@ export function noStore(response: NextResponse) {
 }
 
 export function redirectLocal(path: string) {
-  return noStore(NextResponse.redirect(new URL(path, localConfig().APP_ORIGIN), 303));
+  return noStore(NextResponse.redirect(new URL(path, appConfig().APP_ORIGIN), 303));
 }
 
 export function rejectOrigin(request: NextRequest) {
-  if (request.headers.get("origin") === localConfig().APP_ORIGIN) return null;
+  if (request.headers.get("origin") === appConfig().APP_ORIGIN) return null;
   return noStore(new NextResponse("Request origin rejected.", { status: 403 }));
 }
 

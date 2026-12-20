@@ -18,4 +18,4 @@ export async function proxy(request: NextRequest) {
   return clearSession(request, redirectLocal("/sign-in?error=expired"));
 }
 
-export const config = { matcher: ["/session/:path*"] };
+export const config = { matcher: ["/session/:path*", "/workspace/:path*"] };

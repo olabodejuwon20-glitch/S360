@@ -27,3 +27,32 @@
 .skip-link:focus { top:4px; z-index:10; }
 .staff .workspace-main { padding-bottom:100px; }
 @media(min-width:800px) { .staff { display:grid; grid-template-columns:232px 1fr; grid-template-rows:auto 1fr; } .staff .workspace-header { background:white; grid-column:1; padding:20px; } .staff .workspace-main { grid-column:2; grid-row:1 / 3; padding:36px 48px; max-width:1000px; } .staff .workspace-nav { position:static; grid-column:1; flex-direction:column; justify-content:flex-start; padding:20px; gap:14px; border:0; } .staff .workspace-nav a { flex:0; min-height:50px; border-radius:25px; } }
+
+.workspace-shell, .student-phone { overflow-wrap:anywhere; }
+.workspace-card, .workspace-list li, .workspace-card label, .learning-fields, .workspace-card form,
+.workspace-card input, .workspace-card select, .workspace-card textarea { min-width:0; }
+.workspace-card input, .workspace-card select { min-height:48px; }
+.workspace-card h3, .task-group h3 { font:700 17px var(--brand-heading); }
+.workspace-card summary { cursor:pointer; color:var(--brand-action); font-weight:650; padding:14px 0; }
+.workspace-card details, .task-row { border-top:1px solid var(--brand-divider); padding-top:8px; }
+.workspace-list li { flex-wrap:wrap; }
+.learning-fields, .form-actions, .task-group { display:grid; gap:14px; }
+.learning-fields { padding:0; border:0; margin:0; }
+.learning-fields .action { padding:12px 18px; border-radius:26px; min-height:48px; }
+.learning-fields .action:disabled { cursor:wait; opacity:.7; }
+.learning-fields .secondary { color:var(--brand-action); background:var(--brand-surface); }
+.learning-fields label { display:grid; gap:6px; margin:0; }
+.learning-fields .field { margin:0; }
+.student-answers label:has(:checked) { border-color:var(--brand-action); background:var(--brand-tint); }
+.student-phone { min-height:100dvh; }
+.student-content { min-height:0; }
+.student-tabs a, .student-avatar { display:grid; place-items:center; }
+.student-tabs a { min-height:62px; font-size:clamp(10px,3vw,12px); color:var(--brand-muted); }
+.student-tabs a[aria-current] { color:var(--brand-action); font-weight:700; }
+.student-card progress { accent-color:var(--brand-gold); width:100%; }
+.reading { white-space:pre-wrap; }
+.workspace-main [role=alert], .student-content [role=alert] { color:var(--brand-danger); }
+.workspace-main [role=status], .student-content p[role=status] { color:var(--brand-action); font-weight:600; }
+@media(min-width:530px) { .staff .form-actions { display:flex; justify-content:flex-end; } }
+@media(min-width:800px) { .staff { grid-template-columns:232px minmax(0,1fr); } .staff .workspace-nav { align-self:stretch; } }
+@media(max-width:799px) { .staff .workspace-nav { max-width:none; z-index:2; left:0; } }

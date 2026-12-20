@@ -1,3 +1,5 @@
+import { demoEnabled } from "@/lib/env";
+import { DemoAccounts } from "./demo";
 import { AuthFrame } from "@/components/auth-frame";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -17,6 +19,7 @@ export default async function SignIn({ searchParams }: { searchParams: Promise<{
     <p className="intro">Use your assigned account to continue.</p>
     {!error && signedOut === "1" && <p role="status" className="intro">You have signed out of this browser.</p>}
     {message && <p role="alert" className="notice" id="status">{message}</p>}
+    {demoEnabled() && <DemoAccounts />}
     <form method="post" action="/auth/sign-in" aria-describedby={message ? "status" : undefined}>
       <label htmlFor="email">Email address</label>
       <Input id="email" name="email" type="email" autoComplete="username" inputMode="email" required maxLength={254} />

@@ -33,7 +33,7 @@ export default function Home() {
         </div>
       </section>
       <section id="access" className="landing-access landing-wrap" aria-labelledby="access-title">
-        <div><h2 id="access-title">Account access</h2><p>Access is currently limited to assigned test accounts.</p><Link className="landing-textlink" href="/preview/student" prefetch={false}>Explore student screen preview →</Link></div>
+        <div><h2 id="access-title">Account access</h2><p>Access is currently limited to assigned test accounts.</p></div>
         <Link className="landing-textlink" href="/sign-in" prefetch={false}>Go to sign in <span aria-hidden="true">→</span></Link>
       </section>
     </main>

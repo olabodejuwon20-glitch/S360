@@ -1,6 +1,5 @@
-import { StudentPreview } from "@/components/preview/student-preview";
-import "./student.css";
+import { redirect } from "next/navigation";
 
 export default function StudentPreviewPage() {
-  return <StudentPreview />;
+  redirect("/sign-in");
 }
