@@ -32,9 +32,10 @@ jobs:
           version: 2.119.0
       - run: node scripts/start-local.mjs
       - run: pnpm local:setup
-      - run: pnpm test:db
       - run: psql -h 127.0.0.1 -p 54322 -U postgres -d postgres -v ON_ERROR_STOP=1 -f tests/sprint-two-access.sql
         env:
           PGPASSWORD: postgres
       - run: pnpm exec playwright install --with-deps chromium
       - run: node scripts/learning-ci.mjs
+      - run: pnpm test:db
+        if: ${{ !cancelled() }}

@@ -16,7 +16,7 @@
     "test:foundation": "node --test tests/foundation/*.test.mjs",
     "test:unit": "vitest run tests/unit",
     "test:integration": "vitest run tests/integration",
-    "test:db": "supabase test db --local",
+    "test:db": "supabase test db --local --network-id shepherd360-local",
     "test:learning": "playwright test --config playwright.sprint2.config.ts",
     "test:e2e": "playwright test",
     "local:setup": "node scripts/setup-local.mjs",

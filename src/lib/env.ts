@@ -15,6 +15,13 @@ const config = z.object({
   SUPABASE_PUBLIC_KEY: z.string().refine(isPublicKey),
 });
 
+export function configuredOrigin(origin: string | null) {
+  if (!origin) return false;
+  if (origin === appConfig().APP_ORIGIN) return true;
+  return process.env.VERCEL === "1" && [process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL]
+    .some(host => !!host && origin === "https://" + host);
+}
+
 export function appConfig() {
   const env = process.env;
   const pair = env.SUPABASE_URL && env.SUPABASE_PUBLIC_KEY;

@@ -4,13 +4,13 @@ import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { currentAccess } from "@/lib/auth/access";
-import { appConfig } from "@/lib/env";
+import { configuredOrigin } from "@/lib/env";
 import { command, lagosDate } from "@/lib/learning";
 
 const denied = { ok: false, message: "Your access has changed. Sign in again." };
 
 export async function save(org: string, form: FormData) {
-  if ((await headers()).get("origin") !== appConfig().APP_ORIGIN || !z.uuid().safeParse(org).success) return denied;
+  if (!configuredOrigin((await headers()).get("origin")) || !z.uuid().safeParse(org).success) return denied;
   const answers = Array.from(form.entries()).filter(([key]) => key.startsWith("answer:"))
     .map(([key, value]) => [key.slice(7), value]);
   const options = form.getAll("choiceText");

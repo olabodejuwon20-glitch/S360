@@ -59,7 +59,9 @@ test("draft, release, enrolment, submission and private practice survive a new s
     await student.getByLabel("Listen",{exact:true}).check();
     await student.getByRole("button",{name:"Submit answer"}).click();
     await expect(student.getByText("Activity completed")).toBeVisible();
+    await student.reload();
     await expect(student.getByText("Correct",{exact:true})).toBeVisible();
+    await expect(student.getByRole("button",{name:"Submit answer"})).toHaveCount(0);
     await student.getByRole("link",{name:"Start private practice"}).click();
     await student.getByLabel("Interrupt").check();
     await student.getByRole("button",{name:"Check my answers"}).click();

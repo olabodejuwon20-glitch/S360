@@ -15,7 +15,7 @@ export async function proxy(request: NextRequest) {
     const { data, error } = await auth.auth.getUser();
     if (!error && data.user) return noStore(response);
   } catch { /* Deny when Auth cannot confirm the identity. */ }
-  return clearSession(request, redirectLocal("/sign-in?error=expired"));
+  return clearSession(request, redirectLocal("/sign-in?error=expired", request));
 }
 
 export const config = { matcher: ["/session/:path*", "/workspace/:path*"] };

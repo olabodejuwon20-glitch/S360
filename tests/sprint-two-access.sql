@@ -4,14 +4,19 @@ do $test$
 declare
  org uuid:=gen_random_uuid(); other_org uuid:=gen_random_uuid();
  teacher uuid:=gen_random_uuid(); other_teacher uuid:=gen_random_uuid();
- student uuid:=gen_random_uuid(); stranger uuid:=gen_random_uuid();
+ student uuid:=gen_random_uuid(); peer uuid:=gen_random_uuid(); stranger uuid:=gen_random_uuid();
  cid uuid; lid uuid; aid uuid; code text; l jsonb; a jsonb; quiz jsonb;
  today date:=(now() at time zone 'Africa/Lagos')::date;
 begin
- insert into auth.users(id) values(teacher),(other_teacher),(student),(stranger);
+ insert into auth.users(id) values(teacher),(other_teacher),(student),(peer),(stranger);
  insert into public.s360_organizations(id,name,is_demo) values(org,'Test church A',true),(other_org,'Test church B',true);
  insert into public.s360_memberships(organization_id,user_id,role) values
-   (org,teacher,'teacher'),(org,other_teacher,'teacher'),(org,student,'student'),(other_org,stranger,'student');
+   (org,teacher,'teacher'),(org,other_teacher,'teacher'),(org,student,'student'),(org,peer,'student'),(other_org,stranger,'student');
+ if has_function_privilege('anon','public.s360_learning(uuid,jsonb)','execute')
+  or has_column_privilege('authenticated','public.s360_classes','join_code','select')
+  or has_table_privilege('authenticated','private.s360_keys','select')
+  or has_table_privilege('authenticated','public.s360_activity_submissions','update')
+ then raise exception 'Unexpected direct access'; end if;
  set local role authenticated;
  perform set_config('request.jwt.claim.sub',teacher::text,true);
  begin
@@ -52,6 +57,13 @@ begin
    raise exception 'Published edit';
  exception when raise_exception then if sqlerrm<>'Item unavailable' then raise; end if; end;
  perform public.s360_learning(org,a||jsonb_build_object('publish','yes','date',today+1));
+ perform set_config('request.jwt.claim.sub',peer::text,true);
+ if exists(select from public.s360_lessons where id=lid) or exists(select from public.s360_activities where id=aid)
+ then raise exception 'Unassigned student saw content'; end if;
+ begin
+   perform public.s360_learning(org,jsonb_build_object('op','submit','activityId',aid,'choice',1));
+   raise exception 'Unassigned student submitted';
+ exception when raise_exception then if sqlerrm<>'Item unavailable' then raise; end if; end;
  reset role;
  update public.s360_activities set available_on=today-9,closes_on=today-7 where id=aid;
  set local role authenticated;
@@ -73,7 +85,15 @@ begin
  quiz:=jsonb_build_object('op','practice','lessonId',lid);
  perform public.s360_learning(org,quiz||jsonb_build_object('answers',jsonb_build_object(aid::text,'1')));
  perform public.s360_learning(org,quiz||jsonb_build_object('answers',jsonb_build_object(aid::text,'0')));
+ begin
+   perform public.s360_learning(org,quiz||jsonb_build_object('answers','{}'::jsonb));
+   raise exception 'Stale practice accepted';
+ exception when raise_exception then if sqlerrm<>'Practice unavailable' then raise; end if; end;
  if (select count(distinct score) from public.s360_practice_results where lesson_id=lid)<>2 then raise exception 'History'; end if;
+ perform set_config('request.jwt.claim.sub',peer::text,true);
+ perform public.s360_learning(org,jsonb_build_object('op','join','code',code));
+ if exists(select from public.s360_activity_submissions where activity_id=aid)
+   or exists(select from public.s360_practice_results where lesson_id=lid) then raise exception 'Peer saw private data'; end if;
  perform set_config('request.jwt.claim.sub',stranger::text,true);
  if exists(select from public.s360_lessons where id=lid) or exists(select from public.s360_activity_submissions where activity_id=aid) then raise exception 'Leaked answer'; end if;
  perform set_config('request.jwt.claim.sub',teacher::text,true);
