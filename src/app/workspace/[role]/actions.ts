@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { currentAccess } from "@/lib/auth/access";
 import { configuredOrigin } from "@/lib/env";
-import { command, lagosDate } from "@/lib/learning";
+import { closingSunday, command, lagosDate } from "@/lib/learning";
 
 const denied = { ok: false, message: "Your access has changed. Sign in again." };
 
@@ -29,9 +29,7 @@ export async function save(org: string, form: FormData) {
     if (data.correct >= data.choices.length || new Set(data.choices.map(c => c.toLowerCase())).size !== data.choices.length)
       return { ok: false, message: "Enter different choices and select an answer you filled in." };
     if (data.publish === "yes") {
-      const end = new Date(data.date);
-      end.setUTCDate(end.getUTCDate() + (7 - end.getUTCDay()) % 7);
-      if (end.toISOString().slice(0,10) < lagosDate()) return { ok: false, message: "Choose a day in an open week." };
+      if (closingSunday(data.date) < lagosDate()) return { ok: false, message: "Choose a day in an open week." };
     }
   }
   const { error, data: id } = await db.rpc("s360_learning", { org, payload: data });

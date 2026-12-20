@@ -12,7 +12,7 @@ async function login(page: Page, index: number) {
     (input as HTMLInputElement).value = value;
   }, adult.password);
   await page.getByRole("button", { name: "Sign in" }).click();
-  await expect(page.getByRole("heading", { name: "You’re signed in" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Access not assigned yet" })).toBeVisible();
   await expect(page.getByText(adult.email, { exact: true })).toBeVisible();
 }
 
@@ -94,5 +94,5 @@ test("a provider outage denies a valid browser session", async ({page}) => {
   await login(page,0);
   await page.goto("http://127.0.0.1:3001/session");
   await expect(page).toHaveURL(/:3001\/sign-in/);
-  await expect(page.getByRole("heading",{name:"You’re signed in"})).toHaveCount(0);
+  await expect(page.getByRole("heading",{name:"Access not assigned yet"})).toHaveCount(0);
 });

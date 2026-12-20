@@ -3,7 +3,17 @@ import { lagosDate } from "../../src/lib/learning";
 
 async function login(page: Page, role: "teacher" | "student") {
   await page.goto("/sign-in");
-  await page.getByRole("button", { name: "Use " + role + " account" }).click();
+  if (role === "teacher") {
+    const secret = process.env.S360_DEMO_TEACHER_PASSWORD;
+    if (!secret) throw new Error("Missing disposable teacher password");
+    await page.getByLabel("Email address").fill("teacher@example.com");
+    await page.getByLabel("Password", { exact: true }).evaluate((element, value) => {
+      (element as HTMLInputElement).value = value;
+    }, secret);
+    await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  } else {
+    await page.getByRole("button", { name: "Use student account" }).click();
+  }
   await expect(page).toHaveURL(new RegExp("/workspace/" + role));
   await expect(page.locator("#workspace-main")).toBeVisible();
 }
@@ -48,7 +58,21 @@ test("draft, release, enrolment, submission and private practice survive a new s
     await draft.getByLabel("Choice A").fill("Listen");
     await draft.getByLabel("Choice B").fill("Interrupt");
     await draft.getByLabel("Correct answer").selectOption("0");
+    await draft.getByLabel("Choice B").fill("Listen");
     await draft.getByRole("button", {name:"Publish activity"}).click();
+    await expect(draft.getByRole("alert")).toContainText("Enter different choices");
+    await expect(draft.getByLabel("Choice A")).toHaveValue("Listen");
+    await draft.getByLabel("Choice B").fill("Interrupt");
+    await draft.getByRole("button", {name:"Save draft"}).click();
+    const task = draft.locator(".task-row").filter({ hasText: "Listening" });
+    await task.getByText("Edit activity", {exact:true}).click();
+    await expect(task.getByLabel("Correct answer")).toHaveValue("0");
+    await student.reload();
+    await expect(student.getByRole("heading",{name:final})).toBeVisible();
+    await expect(student.getByText("Listening", {exact:true})).toHaveCount(0);
+    await task.getByRole("button", {name:"Publish activity"}).click();
+    await expect(task.getByText("Published", { exact:false })).toBeVisible();
+    await expect(task.getByText("Edit activity")).toHaveCount(0);
     await expect(draft.getByRole("heading",{name:"Listening"})).toBeVisible();
 
     await student.reload();
@@ -71,7 +95,13 @@ test("draft, release, enrolment, submission and private practice survive a new s
     await expect(student.getByText(/Latest score · 1 \/ 1/)).toBeVisible();
     await student.getByRole("button",{name:"Sign out"}).click();
     await expect(student).toHaveURL(/sign-in/);
+    await student.goto(teacher.url());
+    await expect(student).toHaveURL(/sign-in/);
     await login(student,"student");
+    const home = student.url();
+    await student.goto(teacher.url());
+    await expect(student.getByText("This workspace is unavailable")).toBeVisible();
+    await student.goto(home);
     await student.getByRole("link",{name:/My progress/}).click();
     await expect(student.getByText("1 of 1 completed")).toBeVisible();
     await expect(student.getByText(/^1 \/ 1 ·/)).toBeVisible();
