@@ -29,5 +29,11 @@ export function appConfig() {
 
 export function demoEnabled() {
   return process.env.APP_ENV === "demo" && process.env.ENABLE_DEMO_LOGIN === "true"
-    && isLoopbackOrigin(process.env.APP_ORIGIN ?? "");
+    && isLoopbackOrigin(process.env.APP_ORIGIN ?? "") && isLoopbackOrigin(appConfig().SUPABASE_URL);
+}
+
+export function demoLogin(role: string) {
+  if (!["teacher", "student", "parent"].includes(role) || !demoEnabled()) return null;
+  const password = process.env["S360_DEMO_" + role.toUpperCase() + "_PASSWORD"];
+  return password ? { email: role + "@example.com", password } : null;
 }

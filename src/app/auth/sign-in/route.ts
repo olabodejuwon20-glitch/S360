@@ -1,3 +1,4 @@
+import { demoLogin } from "@/lib/env";
 import type { NextRequest } from "next/server";
 import { allowLogin } from "@/lib/auth/limit";
 import { readCredentials } from "@/lib/auth/login-input";
@@ -8,7 +9,8 @@ export async function POST(request: NextRequest) {
   if (rejected) return rejected;
   if (!allowLogin()) return redirectLocal("/sign-in?error=limited");
   try {
-    const credentials = await readCredentials(request);
+    const role = request.nextUrl.searchParams.get("demo");
+    const credentials = role ? demoLogin(role) : await readCredentials(request);
     if (!credentials) return redirectLocal("/sign-in?error=credentials");
     const response = redirectLocal("/session");
     const { data, error } = await writableClient(request, response).auth.signInWithPassword(credentials);

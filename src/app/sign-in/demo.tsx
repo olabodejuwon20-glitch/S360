@@ -1,16 +1,11 @@
-"use client";
-
 import { Button } from "@/components/ui/button";
+import { demoLogin } from "@/lib/env";
 
 export function DemoAccounts() {
   return <div className="mb-5 grid gap-2">
-    {["student", "teacher", "parent"].map(role => <Button key={role} onClick={() => {
-      const email = document.querySelector<HTMLInputElement>("#email");
-      const password = document.querySelector<HTMLInputElement>("#password");
-      if (email && password) {
-        email.value = role + "@example.com";
-        password.value = role[0].toUpperCase() + role.slice(1) + "s123!";
-      }
-    }}>Use {role} account</Button>)}
+    {["student", "teacher", "parent"].filter(role => demoLogin(role)).map(role =>
+      <form key={role} method="post" action={"/auth/sign-in?demo=" + role}>
+        <Button type="submit">Use {role} account</Button>
+      </form>)}
   </div>;
 }

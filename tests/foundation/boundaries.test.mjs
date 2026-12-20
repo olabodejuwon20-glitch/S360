@@ -39,10 +39,10 @@ test("brand text and button pairs meet AA normal-text contrast", () => {
     assert.ok((high+.05)/(low+.05) >= 4.5);
   }
 });
-test("Supabase config closes all three signup gates and exposes only the empty app schema", () => {
+test("Supabase config closes all three signup gates and exposes only the two application schemas", () => {
   const config = readFileSync(new URL("../../supabase/config.toml",import.meta.url),"utf8");
   function section(name) { return config.split("["+name+"]")[1].split(/\n\s*\[/)[0]; }
   for (const name of ["auth","auth.email","auth.sms"]) assert.match(section(name),/^enable_signup = false$/m);
   assert.match(section("auth"),/^enable_anonymous_sign_ins = false$/m);
-  assert.match(section("api"),/^schemas = \["s360_api"\]$/m);
+  assert.match(section("api"),/^schemas = \["public", "s360_api"\]$/m);
 });

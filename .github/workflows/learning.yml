@@ -1,0 +1,40 @@
+name: Sprint 2 learning checks
+on:
+  push:
+    branches: [codex/real-learning-foundation]
+permissions:
+  contents: read
+jobs:
+  learning:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      DO_NOT_TRACK: "1"
+      SUPABASE_TELEMETRY_DISABLED: "true"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: corepack enable
+      - run: pnpm install --no-frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test:foundation
+      - run: pnpm test:unit
+      - run: pnpm test:secrets
+      - run: pnpm build
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.119.0
+      - run: node scripts/start-local.mjs
+      - run: pnpm local:setup
+      - run: pnpm test:db
+      - run: psql -h 127.0.0.1 -p 54322 -U postgres -d postgres -v ON_ERROR_STOP=1 -f tests/sprint-two-access.sql
+        env:
+          PGPASSWORD: postgres
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: node scripts/learning-ci.mjs
