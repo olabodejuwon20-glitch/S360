@@ -19,7 +19,8 @@ it("settles two distinct real sessions and rotates a refresh token", async () =>
   const ids: string[] = [];
   for (const [i,client] of clients.entries()) {
     const login = await client.auth.signInWithPassword(fixtures[i]);
-    expect(Boolean(login.data.session && !login.error)).toBe(true);
+    if (login.error) throw new Error("Local sign-in failed: " + login.error.code + " (" + login.error.status + ")");
+    expect(Boolean(login.data.session)).toBe(true);
     const current = await client.auth.getUser();
     expect(current.data.user?.email).toBe(fixtures[i].email);
     ids.push(current.data.user!.id);
