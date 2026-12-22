@@ -1,3 +1,4 @@
+import { phoneCookie, phoneLogin } from "@/lib/auth/phone";
 import { demoLogin } from "@/lib/env";
 import type { NextRequest } from "next/server";
 import { allowLogin } from "@/lib/auth/limit";
@@ -10,7 +11,9 @@ export async function POST(request: NextRequest) {
   if (!allowLogin()) return redirectLocal("/sign-in?error=limited", request);
   try {
     const role = request.nextUrl.searchParams.get("demo");
-    const credentials = role ? demoLogin(role) : await readCredentials(request);
+    const credentials = role !== null
+      ? phoneLogin(role, request.cookies.get(phoneCookie)?.value) ?? demoLogin(role)
+      : await readCredentials(request);
     if (!credentials) return redirectLocal("/sign-in?error=credentials", request);
     const response = redirectLocal("/session", request);
     const { data, error } = await writableClient(request, response).auth.signInWithPassword(credentials);
